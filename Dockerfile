@@ -52,8 +52,12 @@ RUN mkdir -p /root/.config/fabric \
 # v0.3.0 moved channel deps from pip extras to per-channel manifest.py files;
 # we pre-install Matrix, Discord, and Telegram deps explicitly so they're
 # baked into the image rather than auto-installed at runtime.
-ARG NANOBOT_VERSION=v0.4.2
+# PyPI publish can lag the upstream GitHub release — if the pinned version
+# isn't on PyPI yet, fall back to the platform wheel attached to the upstream
+# release (manylinux x86_64; this image is amd64-only).
+ARG NANOBOT_VERSION=v0.5.0
 RUN pip install --no-cache-dir nanobot-ai==${NANOBOT_VERSION#v} \
+    || pip install --no-cache-dir "https://github.com/HKUDS/nanobot/releases/download/${NANOBOT_VERSION}/nanobot_ai-${NANOBOT_VERSION#v}-py3-none-manylinux_2_17_x86_64.whl" \
     && pip install --no-cache-dir \
     "matrix-nio[e2e]>=0.25.2" \
     "aiohttp>=3.9.0,<4.0.0" \
