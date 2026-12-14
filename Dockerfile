@@ -55,7 +55,7 @@ RUN mkdir -p /root/.config/fabric \
 # PyPI publish can lag the upstream GitHub release — if the pinned version
 # isn't on PyPI yet, fall back to the platform wheel attached to the upstream
 # release (manylinux x86_64; this image is amd64-only).
-ARG NANOBOT_VERSION=v0.5.0
+ARG NANOBOT_VERSION=v0.5.1
 RUN pip install --no-cache-dir nanobot-ai==${NANOBOT_VERSION#v} \
     || pip install --no-cache-dir "https://github.com/HKUDS/nanobot/releases/download/${NANOBOT_VERSION}/nanobot_ai-${NANOBOT_VERSION#v}-py3-none-manylinux_2_17_x86_64.whl" \
     && pip install --no-cache-dir \
